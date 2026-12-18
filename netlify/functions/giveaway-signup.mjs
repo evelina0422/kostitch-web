@@ -55,17 +55,24 @@ function confirmationEmail(entry) {
     ? `To stop marketing emails, reply "unsubscribe" or email <a href="mailto:info@kostitch.com">info@kostitch.com</a>.`
     : ''
 
-  const html = `<!doctype html><html><body style="margin:0;background:#f8f6f1;font-family:Arial,Helvetica,sans-serif;color:#3A2618">
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body,td,p,h1,li,a{font-family:'Poppins',Arial,Helvetica,sans-serif}</style></head>
+<body style="margin:0;background:#f8f6f1;font-family:'Poppins',Arial,Helvetica,sans-serif;color:#3A2618">
 <div style="max-width:560px;margin:0 auto;padding:32px 24px">
+  <div style="text-align:center;margin:0 0 28px">
+    <a href="${SITE}"><img src="${SITE}/images/email-logo.png" width="120" alt="Kostitch" style="display:inline-block;width:120px;height:auto;border:0"></a>
+  </div>
   <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a;margin:0 0 8px">${esc(giveaway.eventName)}</p>
   <h1 style="font-size:26px;margin:0 0 16px">You're entered, ${first}!</h1>
   <p style="font-size:16px;line-height:1.5;margin:0 0 16px">You're entered to win the <strong>${esc(giveaway.prize.title)}</strong>, good toward any Kostitch service. We'll draw the winner on ${esc(giveaway.drawingDate)} and contact you by email or phone if you win.</p>
   <div style="background:#EFE8DE;border:1px solid #D4C4B0;padding:20px;text-align:center;margin:24px 0">
     <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a">Your thank-you gift</p>
     <p style="margin:0 0 10px;font-size:18px;font-weight:bold">${esc(giveaway.perk.title)}</p>
-    <p style="margin:0 0 10px;font-family:'Courier New',monospace;font-size:30px;font-weight:bold;letter-spacing:4px;color:#D32F2F">${esc(giveaway.perk.code)}</p>
+    <p style="margin:0 0 10px;font-family:'Poppins',Arial,sans-serif;font-size:30px;font-weight:bold;letter-spacing:4px;color:#D32F2F">${esc(giveaway.perk.code)}</p>
     <p style="margin:0;font-size:12px;color:#6b5a4a">${esc(giveaway.perk.terms)}</p>
   </div>
+  <a href="${SITE}/repairs"><img src="${SITE}/images/email-workshop.jpg" width="512" alt="Inside the Kostitch workshop" style="display:block;width:100%;max-width:512px;height:auto;border:0;margin:0 auto 8px"></a>
   ${subsBlock}
   <p style="font-size:14px;line-height:1.5;margin:24px 0 0">Questions? Reply to this email or call (407) 759-3721.<br>
   <a href="${SITE}/repairs" style="color:#D32F2F">See our alterations &amp; repairs</a> · <a href="${SITE}/giveaway/rules" style="color:#D32F2F">Official Rules</a> · <a href="${SITE}/privacy" style="color:#D32F2F">Privacy Policy</a></p>
