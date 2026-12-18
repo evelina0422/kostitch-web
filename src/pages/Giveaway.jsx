@@ -21,6 +21,14 @@ function prettyPhone(e164) {
   return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : e164
 }
 
+// Same stored consent wording, shown as a headline plus the required details underneath.
+const SMS_HEADLINE_END = 'at the number above.'
+const smsConsentHeadline = smsConsentText.slice(0, smsConsentText.indexOf(SMS_HEADLINE_END) + SMS_HEADLINE_END.length)
+const smsConsentDetails = smsConsentText
+  .slice(smsConsentHeadline.length)
+  .replace(' See our Privacy Policy and SMS Terms.', '')
+  .trim()
+
 export default function Giveaway() {
   const [status, setStatus] = useState('idle') // idle | submitting | done | duplicate
   const [error, setError] = useState(null)
@@ -273,11 +281,14 @@ export default function Giveaway() {
                   <span>{emailConsentText}</span>
                 </label>
 
-                <label className="flex items-start gap-3 text-xs text-text-on-light/75 leading-relaxed">
-                  <input type="checkbox" {...register('sms_opt_in')} className="w-4 h-4 mt-0.5 flex-shrink-0 accent-[#D32F2F]" />
+                <label className="flex items-start gap-3 text-sm text-text-on-light/85 leading-relaxed">
+                  <input type="checkbox" {...register('sms_opt_in')} className="w-4 h-4 mt-1 flex-shrink-0 accent-[#D32F2F]" />
                   <span>
-                    {smsConsentText.replace(' See our Privacy Policy and SMS Terms.', ' ')}
-                    See our <Link to="/privacy" className="underline">Privacy Policy and SMS Terms</Link>.
+                    {smsConsentHeadline}
+                    <span className="block mt-1 text-xs text-text-on-light/65">
+                      {smsConsentDetails}{' '}
+                      See our <Link to="/privacy" className="underline">Privacy Policy and SMS Terms</Link>.
+                    </span>
                   </span>
                 </label>
 
