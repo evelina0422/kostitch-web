@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { Gift, Scissors, CheckCircle } from 'lucide-react'
@@ -14,11 +14,6 @@ function normalizeUsPhone(raw) {
   if (digits.length === 10) return `+1${digits}`
   if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`
   return null
-}
-
-function prettyPhone(e164) {
-  const d = (e164 || '').replace(/^\+1/, '')
-  return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : e164
 }
 
 // Same stored consent wording, shown as a headline plus the required details underneath.
@@ -44,6 +39,11 @@ export default function Giveaway() {
   })
 
   const smsChecked = watch('sms_opt_in')
+
+  // After sign-up, jump to the top so "You're in, …!" is the first thing people see.
+  useEffect(() => {
+    if (status === 'done' || status === 'duplicate') window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [status])
 
   const onSubmit = async (data) => {
     setError(null)
@@ -116,29 +116,6 @@ export default function Giveaway() {
                 We'll draw the winner on {giveaway.drawingDate} and contact you by email or phone if you win.
               </p>
 
-              {status === 'done' && (
-                <div className="text-left border border-border-line p-5 sm:p-6 mb-8 text-sm text-text-on-light/85 leading-relaxed">
-                  <p className="font-bold text-text-on-light mb-3">What you signed up for</p>
-                  <ul className="space-y-2">
-                    <li>✓ The {giveaway.prize.short} giveaway (drawing {giveaway.drawingDate})</li>
-                    {result.email_opt_in && (
-                      <li>✓ Kostitch emails (offers, news, birthday-month discount) at <strong>{result.email}</strong>. Unsubscribe any time.</li>
-                    )}
-                    {result.sms_opt_in && (
-                      <li>✓ Kostitch texts (up to 4 per month) at <strong>{prettyPhone(result.phone)}</strong>. Reply STOP to opt out.</li>
-                    )}
-                    {!result.email_opt_in && !result.sms_opt_in && (
-                      <li>You did not sign up for marketing emails or texts. We'll only contact you about this giveaway.</li>
-                    )}
-                  </ul>
-                  <p className="mt-3 text-text-on-light/60">
-                    {result.confirmation_email
-                      ? `A confirmation is on its way to ${result.email}.`
-                      : 'Keep this screen: screenshot it for your records.'}
-                    {result.confirmation_text ? ' We also texted you a confirmation.' : ''}
-                  </p>
-                </div>
-              )}
 
               <div className="bg-beige border border-border-line p-6 sm:p-8 mb-8">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-text-on-light/50 mb-2">
