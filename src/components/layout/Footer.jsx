@@ -165,6 +165,9 @@ export default function Footer({ paper = true, compactTop = false }) {
 
         <div className="mt-12 pt-8 text-center text-sm text-black/70">
           <p>&copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.</p>
+          <p className="mt-2">
+            <Link to="/privacy" className="hover:text-accent transition-colors">Privacy Policy &amp; SMS Terms</Link>
+          </p>
         </div>
       </div>
     </footer>

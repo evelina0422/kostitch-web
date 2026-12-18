@@ -11,6 +11,9 @@ import Blog from '../pages/Blog'
 import BlogPost from '../pages/BlogPost'
 import Careers from '../pages/Careers'
 import Repairs from '../pages/Repairs'
+import Giveaway from '../pages/Giveaway'
+import GiveawayRules from '../pages/GiveawayRules'
+import Privacy from '../pages/Privacy'
 
 const paperBackground = {
   backgroundImage: 'url(/images/hero-paper-tile.png?v=2)',
@@ -34,6 +37,7 @@ function Layout() {
   const isContact = pathname === '/contact'
   const isCareers = pathname === '/careers'
   const isRepairs = pathname === '/repairs'
+  const isLegalOrGiveaway = pathname === '/privacy' || pathname.startsWith('/giveaway')
 
   return (
     <div
@@ -47,7 +51,7 @@ function Layout() {
         <Outlet />
       </main>
       <Footer
-        paper={!isAbout && !isPortfolio && !isServices && !isBlog && !isContact && !isCareers && !isRepairs}
+        paper={!isAbout && !isPortfolio && !isServices && !isBlog && !isContact && !isCareers && !isRepairs && !isLegalOrGiveaway}
         compactTop={isBlogIndex}
       />
     </div>
@@ -97,6 +101,18 @@ export const router = createBrowserRouter([
       {
         path: '/contact',
         element: <Contact />,
+      },
+      {
+        path: '/giveaway',
+        element: <Giveaway />,
+      },
+      {
+        path: '/giveaway/rules',
+        element: <GiveawayRules />,
+      },
+      {
+        path: '/privacy',
+        element: <Privacy />,
       },
     ],
   },
