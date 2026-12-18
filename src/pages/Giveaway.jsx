@@ -6,16 +6,7 @@ import Seo from '../seo/Seo'
 import Container from '../components/layout/Container'
 import Input from '../components/ui/Input'
 import Button from '../components/ui/Button'
-import {
-  giveaway,
-  emailConsentText,
-  smsConsentText,
-  CONSENT_VERSION,
-  months,
-} from '../data/giveaway'
-
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
+import { giveaway, emailConsentText, smsConsentText, months } from '../data/giveaway'
 
 // Accepts (407) 555-1234, 407-555-1234, +1 407 555 1234 → +14075551234
 function normalizeUsPhone(raw) {
@@ -25,10 +16,16 @@ function normalizeUsPhone(raw) {
   return null
 }
 
+function prettyPhone(e164) {
+  const d = (e164 || '').replace(/^\+1/, '')
+  return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : e164
+}
+
 export default function Giveaway() {
   const [status, setStatus] = useState('idle') // idle | submitting | done | duplicate
   const [error, setError] = useState(null)
-  const [firstName, setFirstName] = useState('')
+  const [result, setResult] = useState({})
+  const firstName = result.first_name || ''
   const {
     register,
     handleSubmit,
@@ -59,55 +56,27 @@ export default function Giveaway() {
       return
     }
 
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-      setError('Sign-up is not connected yet. Please let a Kostitch team member know.')
-      return
-    }
-
     setStatus('submitting')
-    const entry = {
-      first_name: data.first_name.trim(),
-      last_name: data.last_name.trim(),
-      email: data.email.trim().toLowerCase(),
-      phone,
-      birth_month: data.birth_month ? Number(data.birth_month) : null,
-      interests: Array.isArray(data.interests) ? data.interests : data.interests ? [data.interests] : [],
-      email_opt_in: Boolean(data.email_opt_in),
-      sms_opt_in: Boolean(data.sms_opt_in && phone),
-      email_consent_text: data.email_opt_in ? emailConsentText : null,
-      sms_consent_text: data.sms_opt_in && phone ? smsConsentText : null,
-      consent_version: CONSENT_VERSION,
-      is_adult: Boolean(data.is_adult),
-      source: 'majestic-life-popup-2026',
-      page_url: window.location.href,
-      user_agent: navigator.userAgent.slice(0, 500),
-    }
-
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/giveaway_entries`, {
+      const res = await fetch('/.netlify/functions/giveaway-signup', {
         method: 'POST',
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          // Legacy anon keys are JWTs (start with "eyJ"); new sb_publishable_ keys go in apikey only.
-          ...(SUPABASE_ANON_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SUPABASE_ANON_KEY}` } : {}),
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal',
-        },
-        body: JSON.stringify(entry),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          interests: Array.isArray(data.interests) ? data.interests : data.interests ? [data.interests] : [],
+          page_url: window.location.href,
+        }),
       })
+      const body = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(body.error || `Sign-up failed (${res.status})`)
 
-      if (res.status === 409) {
-        setFirstName(entry.first_name)
-        setStatus('duplicate')
-        return
-      }
-      if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`)
-
-      setFirstName(entry.first_name)
-      setStatus('done')
+      setResult(body)
+      setStatus(body.status === 'duplicate' ? 'duplicate' : 'done')
     } catch (err) {
       console.error('Giveaway sign-up error:', err)
-      setError('Something went wrong. Please try again, or ask a Kostitch team member for help.')
+      setError(err.message && !err.message.startsWith('Sign-up failed')
+        ? err.message
+        : 'Something went wrong. Please try again, or ask a Kostitch team member for help.')
       setStatus('idle')
     }
   }
@@ -134,10 +103,34 @@ export default function Giveaway() {
               </h1>
               <p className="text-text-on-light/75 mb-8 leading-relaxed">
                 {status === 'duplicate'
-                  ? 'Only one entry per person, and yours is saved. '
+                  ? 'Only one entry per person, and yours is already saved. '
                   : `You're entered to win the ${giveaway.prize.title}. `}
-                We'll draw the winner on {giveaway.drawingDate} and contact them by email or phone.
+                We'll draw the winner on {giveaway.drawingDate} and contact you by email or phone if you win.
               </p>
+
+              {status === 'done' && (
+                <div className="text-left border border-border-line p-5 sm:p-6 mb-8 text-sm text-text-on-light/85 leading-relaxed">
+                  <p className="font-bold text-text-on-light mb-3">What you signed up for</p>
+                  <ul className="space-y-2">
+                    <li>✓ The {giveaway.prize.short} giveaway (drawing {giveaway.drawingDate})</li>
+                    {result.email_opt_in && (
+                      <li>✓ Kostitch emails (offers, news, birthday-month discount) at <strong>{result.email}</strong>. Unsubscribe any time.</li>
+                    )}
+                    {result.sms_opt_in && (
+                      <li>✓ Kostitch texts (up to 4 per month) at <strong>{prettyPhone(result.phone)}</strong>. Reply STOP to opt out.</li>
+                    )}
+                    {!result.email_opt_in && !result.sms_opt_in && (
+                      <li>You did not sign up for marketing emails or texts. We'll only contact you about this giveaway.</li>
+                    )}
+                  </ul>
+                  <p className="mt-3 text-text-on-light/60">
+                    {result.confirmation_email
+                      ? `A confirmation is on its way to ${result.email}.`
+                      : 'Keep this screen: screenshot it for your records.'}
+                    {result.confirmation_text ? ' We also texted you a confirmation.' : ''}
+                  </p>
+                </div>
+              )}
 
               <div className="bg-beige border border-border-line p-6 sm:p-8 mb-8">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-text-on-light/50 mb-2">
