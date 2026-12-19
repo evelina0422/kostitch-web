@@ -26,7 +26,8 @@ export const giveaway = {
 
   perk: {
     title: '10% off your first alteration',
-    code: 'MAJESTIC10',
+    redeem:
+      'To redeem, show your Kostitch confirmation email or text when you drop off your first alteration.',
     description:
       'Everyone who signs up gets 10% off their first alteration with Kostitch. No minimum order.',
     terms:

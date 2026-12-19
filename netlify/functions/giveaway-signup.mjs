@@ -68,8 +68,8 @@ function confirmationEmail(entry) {
   <p style="font-size:16px;line-height:1.5;margin:0 0 16px">You're entered to win the <strong>${esc(giveaway.prize.title)}</strong>, good toward any Kostitch service. We'll draw the winner on ${esc(giveaway.drawingDate)} and contact you by email or phone if you win.</p>
   <div style="background:#EFE8DE;border:1px solid #D4C4B0;padding:20px;text-align:center;margin:24px 0">
     <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a">Your thank-you gift</p>
-    <p style="margin:0 0 10px;font-size:18px;font-weight:bold">${esc(giveaway.perk.title)}</p>
-    <p style="margin:0 0 10px;font-family:'Poppins',Arial,sans-serif;font-size:30px;font-weight:bold;letter-spacing:4px;color:#D32F2F">${esc(giveaway.perk.code)}</p>
+    <p style="margin:0 0 12px;font-size:24px;font-weight:bold;color:#D32F2F">${esc(giveaway.perk.title)}</p>
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;color:#3A2618"><strong>This email is your proof.</strong> Show it when you drop off your first alteration.</p>
     <p style="margin:0;font-size:12px;color:#6b5a4a">${esc(giveaway.perk.terms)}</p>
   </div>
   <a href="${SITE}/repairs"><img src="${SITE}/images/email-workshop.jpg" width="512" alt="Inside the Kostitch workshop" style="display:block;width:100%;max-width:512px;height:auto;border:0;margin:0 auto 8px"></a>
@@ -84,7 +84,7 @@ function confirmationEmail(entry) {
     ``,
     `You're entered to win the ${giveaway.prize.title}. We'll draw the winner on ${giveaway.drawingDate} and contact you by email or phone if you win.`,
     ``,
-    `Your thank-you gift: ${giveaway.perk.title}. Code: ${giveaway.perk.code}`,
+    `Your thank-you gift: ${giveaway.perk.title}. This email is your proof: show it when you drop off your first alteration.`,
     giveaway.perk.terms,
     ``,
     entry.email_opt_in ? `You signed up for Kostitch emails at ${entry.email}.` : null,
@@ -102,7 +102,7 @@ function confirmationEmail(entry) {
 }
 
 function confirmationText(entry) {
-  return `Kostitch: Thanks ${entry.first_name}! You're entered to win our $50 gift card (drawing 12/28). Your 10% off code: ${giveaway.perk.code}. You're subscribed to Kostitch offers & reminders, up to 4 msgs/mo. Msg & data rates may apply. Reply HELP for help, STOP to opt out.`
+  return `Kostitch: Thanks ${entry.first_name}! You're entered to win our $50 gift card (drawing 12/28). Show this text for 10% off your first alteration. You're subscribed to Kostitch offers & reminders, up to 4 msgs/mo. Msg & data rates may apply. Reply HELP for help, STOP to opt out.`
 }
 
 async function sendEmail(entry) {

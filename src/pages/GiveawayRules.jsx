@@ -97,8 +97,8 @@ export default function GiveawayRules() {
 
             <Section title="7. Sign-up thank-you offer">
               <p>
-                Separate from the drawing, every person who submits an entry receives {giveaway.perk.title} (code{' '}
-                {giveaway.perk.code}). {giveaway.perk.terms}
+                Separate from the drawing, every person who submits an entry receives {giveaway.perk.title}. {giveaway.perk.redeem}{' '}
+                {giveaway.perk.terms}
               </p>
             </Section>
 

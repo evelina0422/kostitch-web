@@ -121,13 +121,9 @@ export default function Giveaway() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-text-on-light/50 mb-2">
                   Your thank-you gift
                 </p>
-                <p className="text-xl font-bold text-text-on-light mb-3">{giveaway.perk.title}</p>
-                <p className="text-sm text-text-on-light/70 mb-4">Use code</p>
-                <p className="font-mono text-3xl sm:text-4xl font-bold tracking-widest text-accent mb-4">
-                  {giveaway.perk.code}
-                </p>
-                <p className="text-sm text-text-on-light/70">
-                  Screenshot this, or mention the code when you drop off your first alteration.
+                <p className="text-2xl font-bold text-accent mb-3">{giveaway.perk.title}</p>
+                <p className="text-sm text-text-on-light/80">
+                  We just sent you a confirmation email{result.sms_opt_in ? ' and text' : ''}. Show it when you drop off your first alteration.
                 </p>
                 <p className="text-xs text-text-on-light/55 mt-4">{giveaway.perk.terms}</p>
               </div>
