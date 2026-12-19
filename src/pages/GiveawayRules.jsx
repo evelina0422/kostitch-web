@@ -77,7 +77,7 @@ export default function GiveawayRules() {
             <Section title="5. Prize">
               <p>
                 One (1) winner will receive a {giveaway.prize.title}, redeemable toward any Kostitch service
-                (alterations, repairs, or custom work). Approximate retail value: ${giveaway.prize.value}.00. Total
+                (alterations or repairs). Approximate retail value: ${giveaway.prize.value}.00. Total
                 value of all prizes: ${giveaway.prize.value}.00. The gift card expires on {giveaway.prize.expires}, is
                 not redeemable for cash, is not transferable, and has no cash value except as required by law. Any
                 service cost above $50 is the winner's responsibility. No substitution except by Sponsor, which may

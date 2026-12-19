@@ -19,7 +19,7 @@ export const giveaway = {
     short: '$50 gift card',
     value: 50,
     description:
-      'A $50 Kostitch gift card good toward any Kostitch service — alterations, repairs, or a custom piece.',
+      'A $50 Kostitch gift card good toward any Kostitch service: alterations or repairs.',
     expires: 'December 28, 2027',
     winners: 1,
   },

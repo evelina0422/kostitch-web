@@ -65,7 +65,7 @@ function confirmationEmail(entry) {
   </div>
   <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a;margin:0 0 8px">${esc(giveaway.eventName)}</p>
   <h1 style="font-size:26px;margin:0 0 16px">You're entered, ${first}!</h1>
-  <p style="font-size:16px;line-height:1.5;margin:0 0 16px">You're entered to win the <strong>${esc(giveaway.prize.title)}</strong>, good toward any Kostitch service. We'll draw the winner on ${esc(giveaway.drawingDate)} and contact you by email or phone if you win.</p>
+  <p style="font-size:16px;line-height:1.5;margin:0 0 16px">You're entered to win the <strong>${esc(giveaway.prize.title)}</strong>, good toward any Kostitch service: alterations or repairs. We'll draw the winner on ${esc(giveaway.drawingDate)} and contact you by email or phone if you win.</p>
   <div style="background:#EFE8DE;border:1px solid #D4C4B0;padding:20px;text-align:center;margin:24px 0">
     <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a7a6a">Your thank-you gift</p>
     <p style="margin:0 0 12px;font-size:24px;font-weight:bold;color:#D32F2F">${esc(giveaway.perk.title)}</p>

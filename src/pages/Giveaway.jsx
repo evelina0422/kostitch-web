@@ -151,7 +151,7 @@ export default function Giveaway() {
               Win a {giveaway.prize.short}
             </h1>
             <p className="text-base md:text-lg text-text-on-light/75 leading-relaxed mb-8">
-              Sign up for a chance to win a {giveaway.prize.title}, good for any Kostitch service. Everyone who
+              Sign up for a chance to win a {giveaway.prize.title}, good toward any Kostitch service: alterations or repairs. Everyone who
               signs up also gets <strong>{giveaway.perk.title}</strong>.
             </p>
 
@@ -159,7 +159,7 @@ export default function Giveaway() {
               <div className="bg-beige border border-border-line p-5">
                 <Gift className="w-6 h-6 text-accent mb-3" strokeWidth={1.6} />
                 <p className="font-bold text-text-on-light">One winner: {giveaway.prize.title}</p>
-                <p className="text-sm text-text-on-light/65 mt-1">Alterations, repairs, or a custom piece.</p>
+                <p className="text-sm text-text-on-light/65 mt-1">Good toward any Kostitch service: alterations or repairs.</p>
               </div>
               <div className="bg-beige border border-border-line p-5">
                 <Scissors className="w-6 h-6 text-accent mb-3" strokeWidth={1.6} />
